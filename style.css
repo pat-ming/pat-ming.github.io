@@ -292,9 +292,9 @@ body::before {
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ---------- sections ---------- */
-main { padding-top: clamp(48px, 7vw, 80px); }
+main.wrap { padding-top: clamp(48px, 7vw, 80px); }
 
-section { margin-bottom: clamp(48px, 7vw, 80px); }
+main section { margin-bottom: clamp(48px, 7vw, 80px); }
 
 h2 {
   font-family: var(--serif);
@@ -383,7 +383,8 @@ li::marker { color: rgba(var(--accent-rgb), 0.7); }
 }
 .two-col section { margin-bottom: 0; }
 .two-col h2 { font-size: clamp(26px, 3vw, 30px); }
-.two-col .card { height: calc(100% - 0px); }
+.two-col section { display: flex; flex-direction: column; }
+.two-col .card { flex: 1; }
 
 .project-grid {
   display: grid;
@@ -453,7 +454,7 @@ blockquote {
   text-transform: uppercase;
 }
 
-footer {
+footer.wrap {
   border-top: 1px solid var(--line);
   padding-top: 24px;
   padding-bottom: 48px;
@@ -506,7 +507,7 @@ footer p { margin: 0; }
   .page-hero, .hero { background: none; border: none; }
   .page-hero::before, .hero::before { display: none; }
   .page-hero .wrap { padding-top: 0; padding-bottom: 12pt; }
-  main { padding-top: 0; }
+  main.wrap { padding-top: 0; }
   .card, .entry { background: none; border: none; box-shadow: none; padding: 0; margin-bottom: 14pt; }
   .entry .when { border: none; padding: 0; }
   .hero h1 em, .page-hero h1 em { color: #000; background: none; }
@@ -514,4 +515,4 @@ footer p { margin: 0; }
 }
 
 /* sections that hold a single card (projects page) sit closer together */
-section:has(> .entry:only-child) { margin-bottom: 18px; }
+main section:has(> .entry:only-child) { margin-bottom: 18px; }
