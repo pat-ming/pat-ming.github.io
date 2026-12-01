@@ -6,37 +6,44 @@
   <title>Research Blog &middot; Patrick Ming</title>
   <meta name="description" content="Patrick Ming's research diary — notes on papers I'm reading, roughly one a week.">
   <link rel="icon" href="washu_emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="masthead">
-    <a class="sitename" href="index.html">Patrick Ming</a>
-    <img class="emblem" src="washu_emblem.png" alt="Washington University in St. Louis emblem">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="washu_emblem.png" alt="Washington University in St. Louis emblem">
+        <span>Patrick Ming</span>
+      </a>
+      <nav class="mainnav">
+        <a href="index.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a class="here" href="blog.html">Research Blog</a>
+        <a href="cv.html">CV</a>
+        <a href="https://github.com/pat-ming">GitHub</a>
+        <a href="mailto:mingp@wustl.edu">Email</a>
+      </nav>
+    </div>
   </header>
 
-  <nav class="mainnav">
-    <a href="index.html">About</a>
-    <a href="projects.html">Projects</a>
-    <a class="here" href="blog.html">Research Blog</a>
-    <a href="cv.html">CV</a>
-    <a href="https://github.com/pat-ming">GitHub</a>
-    <a href="mailto:mingp@wustl.edu">Email</a>
-  </nav>
-
-  <main>
-
-    <section>
-      <h2>Research Blog</h2>
-      <p>A running diary of papers I&rsquo;m reading &mdash; roughly one a week,
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow rise">Reading diary</p>
+      <h1 class="rise rise-2">Research <em>Blog</em></h1>
+      <p class="rise rise-3">A running diary of papers I&rsquo;m reading &mdash; roughly one a week,
         kept as part of my work at Huang&rsquo;s INTelligence (HINT) Lab. Newest
         at the top. Notes are for me first, so expect them to be opinionated and
         occasionally wrong.</p>
-    </section>
+    </div>
+  </header>
 
-    <section>
+  <main class="wrap">
+
+    <section class="card">
       <h3>Papers to-read:</h3>
       <ul>
         <li><a href="https://arxiv.org/pdf/2609.29845">Your Transformer Can Hold Two Thoughts at Once: Evidence of Linear Superposition in LLMs</a></li>
@@ -293,11 +300,10 @@ of OPSD&rdquo;</blockquote>
 
   </main>
 
-  <footer>
-    <p>Washington University in St. Louis &middot; Last updated October 2026</p>
+  <footer class="wrap">
+    <p>Washington University in St. Louis &middot; Last updated December 2026</p>
   </footer>
 
-</div>
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://pming.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>

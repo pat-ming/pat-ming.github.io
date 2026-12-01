@@ -6,38 +6,46 @@
   <title>CV &middot; Patrick Ming</title>
   <meta name="description" content="Curriculum vitae of Patrick Ming — Computer Science and Mathematics, Washington University in St. Louis.">
   <link rel="icon" href="washu_emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-
-  <header class="masthead">
-    <a class="sitename" href="index.html">Patrick Ming</a>
-    <img class="emblem" src="washu_emblem.png" alt="Washington University in St. Louis emblem">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="washu_emblem.png" alt="Washington University in St. Louis emblem">
+        <span>Patrick Ming</span>
+      </a>
+      <nav class="mainnav">
+        <a href="index.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Research Blog</a>
+        <a class="here" href="cv.html">CV</a>
+        <a href="https://github.com/pat-ming">GitHub</a>
+        <a href="mailto:mingp@wustl.edu">Email</a>
+      </nav>
+    </div>
   </header>
 
-  <nav class="mainnav">
-    <a href="index.html">About</a>
-    <a href="projects.html">Projects</a>
-    <a href="blog.html">Research Blog</a>
-    <a class="here" href="cv.html">CV</a>
-    <a href="https://github.com/pat-ming">GitHub</a>
-    <a href="mailto:mingp@wustl.edu">Email</a>
-  </nav>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow rise">Patrick Ming</p>
+      <h1 class="rise rise-2">Curriculum <em>Vitae</em></h1>
+      <!-- Deliberately no phone number here. -->
+      <p class="rise rise-3">
+        <a href="mailto:mingp@wustl.edu">mingp@wustl.edu</a> &middot;
+        <a href="https://github.com/pat-ming">github.com/pat-ming</a> &middot;
+        <a href="https://www.linkedin.com/in/pm1ng">linkedin.com/in/pm1ng</a>
+      </p>
+      <div class="buttons rise rise-3">
+        <a class="btn btn-primary" href="resume.pdf">Download PDF &rarr;</a>
+      </div>
+    </div>
+  </header>
 
-  <main>
-
-    <section>
-      <h2>Curriculum Vitae</h2>
-      <!-- EDIT: drop resume.pdf into the repo next to this file for this link to work.
-           Deliberately no phone number here — see the note I sent you. -->
-      <p class="noprint"><a href="resume.pdf">Download as PDF &rarr;</a></p>
-      <ul class="contact">
-        <li><span class="label">Email</span> <a href="mailto:mingp@wustl.edu">mingp@wustl.edu</a></li>
-        <li><span class="label">GitHub</span> <a href="https://github.com/pat-ming">github.com/pat-ming</a></li>
-        <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/pm1ng">linkedin.com/in/pm1ng</a></li>
-      </ul>
-    </section>
+  <main class="wrap">
 
     <!-- ============ EDUCATION ============ -->
     <section>
@@ -140,7 +148,7 @@
         <ul>
           <li>Built an 314-task RL environment and benchmark for mathematical
             construction and counterexample problems across linear algebra, algebra,
-            and analysis, scored by 31 hand-designed verifiers with no LLM judge.</li>
+            and analysis, scored by 314 hand-designed verifiers with no LLM judge.</li>
         </ul>
         <p class="links"><a href="https://github.com/pat-ming">Repository &rarr;</a></p>
       </div>
@@ -186,6 +194,7 @@
     <!-- ============ SKILLS ============ -->
     <section>
       <h2>Skills</h2>
+      <div class="card">
       <p><strong>Languages</strong><br>
         <span class="tag">Python</span><span class="tag">R</span><span class="tag">Java</span><span class="tag">LaTeX</span>
       </p>
@@ -200,15 +209,15 @@
         machine learning in applied fields &middot; retrieval-augmented generation &middot;
         computer vision &middot; applied computational techniques in finance
       </p>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>Washington University in St. Louis &middot; Last updated August 2026</p>
+  <footer class="wrap">
+    <p>Washington University in St. Louis &middot; Last updated December 2026</p>
   </footer>
 
-</div>
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://pming.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>

@@ -6,33 +6,39 @@
   <title>Projects &middot; Patrick Ming</title>
   <meta name="description" content="Research projects and software by Patrick Ming.">
   <link rel="icon" href="washu_emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-
-  <header class="masthead">
-    <!-- on inner pages the name is a link back home -->
-    <a class="sitename" href="index.html">Patrick Ming</a>
-    <img class="emblem" src="washu_emblem.png" alt="Washington University in St. Louis emblem">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="washu_emblem.png" alt="Washington University in St. Louis emblem">
+        <span>Patrick Ming</span>
+      </a>
+      <nav class="mainnav">
+        <a href="index.html">About</a>
+        <a class="here" href="projects.html">Projects</a>
+        <a href="blog.html">Research Blog</a>
+        <a href="cv.html">CV</a>
+        <a href="https://github.com/pat-ming">GitHub</a>
+        <a href="mailto:mingp@wustl.edu">Email</a>
+      </nav>
+    </div>
   </header>
 
-  <nav class="mainnav">
-    <a href="index.html">About</a>
-    <a class="here" href="projects.html">Projects</a>
-    <a href="blog.html">Research Blog</a>
-    <a href="cv.html">CV</a>
-    <a href="https://github.com/pat-ming">GitHub</a>
-    <a href="mailto:mingp@wustl.edu">Email</a>
-  </nav>
-
-  <main>
-
-    <section>
-      <h2>Projects</h2>
-      <p>Longer write-ups of what I&rsquo;ve been building. Everything here has
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow rise">Things I&rsquo;ve built</p>
+      <h1 class="rise rise-2"><em>Projects</em></h1>
+      <p class="rise rise-3">Longer write-ups of what I&rsquo;ve been building. Everything here has
         code behind it &mdash; the repository links go straight to it.</p>
-    </section>
+    </div>
+  </header>
+
+  <main class="wrap">
 
     <!-- ============================================================
          TO ADD A PROJECT: copy one <div class="entry"> block below,
@@ -88,7 +94,7 @@
 
         <ul>
           <li>314 tasks spanning linear algebra, abstract algebra, and real analysis.</li>
-          <li>Scored by 28 hand-designed verifiers. No LLM judge anywhere in the
+          <li>Scored by 314 hand-designed verifiers. No LLM judge anywhere in the
             pipeline, so the reward signal is deterministic and inspectable.</li>
           <li>Red-teamed the verifiers against reward hacking, surfacing and closing
             735 cases where a wrong object was being accepted.</li>
@@ -167,11 +173,10 @@
 
   </main>
 
-  <footer>
-    <p>Washington University in St. Louis &middot; Last updated August 2026</p>
+  <footer class="wrap">
+    <p>Washington University in St. Louis &middot; Last updated December 2026</p>
   </footer>
 
-</div>
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://pming.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
