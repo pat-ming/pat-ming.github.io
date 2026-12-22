@@ -33,8 +33,8 @@
     <div class="wrap">
       <p class="eyebrow rise">Things I&rsquo;ve built</p>
       <h1 class="rise rise-2"><em>Projects</em></h1>
-      <p class="rise rise-3">Longer write-ups of what I&rsquo;ve been building. Everything here has
-        code behind it &mdash; the repository links go straight to it.</p>
+      <p class="rise rise-3">Longer write-ups of what I&rsquo;ve been building. The repository links
+        go straight to the code.</p>
     </div>
   </header>
 
@@ -48,29 +48,28 @@
     <section>
       <div class="entry">
         <div class="entry-head">
-          <h3>Agentic Workflow Plugin &mdash; Autonomous End-to-End Project Builder</h3>
+          <h3>Agentic Workflow Plugin: Autonomous End-to-End Project Builder</h3>
           <span class="when">Aug 2026 &ndash; Aug 2026</span>
         </div>
         <p class="role">Agent orchestration &middot; Developer tooling &middot; Autonomous software builds</p>
-        <p>Most AI coding tools help you write code faster. This one
-          <em>builds the whole project without me in the loop</em> &mdash; from a one-line
-          prompt to a planned, tested, committed repository &mdash; in my own development
-          style, encoded as a Claude Code plugin.</p>
+        <p>A Claude Code plugin that takes a one-line prompt and
+          <em>builds the whole project without me in the loop</em>, ending with a planned,
+          tested, committed repository written in my own development style.</p>
         <ul>
           <li>An orchestrator command decomposes the prompt into a dependency-ordered
             plan, then delegates each phase to a fresh headless agent session. The agents
-            share no memory and coordinate only through git and the filesystem, so the
-            system stays legible and every decision leaves a trace.</li>
-          <li>Correctness is fixed up front by machine-checkable verifiers &mdash; one per
-            phase &mdash; frozen by hooks so the implementing agents physically cannot edit
-            or grade their own tests. Same deterministic-verifier, anti&#8209;reward&#8209;hacking
-            philosophy as my RL work: no LLM judge in the loop.</li>
+            share no memory and coordinate only through git and the filesystem, so every
+            decision leaves a trace I can read afterward.</li>
+          <li>Before any code is written, each phase gets a machine-checkable verifier.
+            Hooks freeze the verifiers, so the implementing agents can&rsquo;t edit their own
+            tests or grade themselves. It&rsquo;s the same approach as my RL work: deterministic
+            verifiers to block reward hacking, and no LLM judge in the loop.</li>
           <li>Hand-built from Claude Code primitives: a slash-command orchestrator, three
             specialized subagents (verifier authoring, dead-code cleanup, finalization),
             guardrail hooks, and a phone-notification skill.</li>
           <li>Each phase makes an implementation commit and a cleanup commit, with
             automatic rollback to the last good state if cleanup regresses any verifier;
-            a final from-scratch clone-and-run check proves the build reproduces.</li>
+            a final from-scratch clone-and-run check confirms the build reproduces.</li>
           <li>Runs unattended, pushing progress and failure notifications to my phone so a
             long build needs no babysitting.</li>
         </ul>
@@ -87,10 +86,10 @@
         </div>
         <p class="role">Post-training &middot; Reinforcement learning &middot; LLM evaluation</p>
 
-        <p>Most math benchmarks ask a model for an answer. This one asks it to
-          <em>construct an object</em> &mdash; a matrix with a given property, a
-          counterexample to a plausible-sounding claim &mdash; which is much harder
-          to fake and much harder to grade.</p>
+        <p>Instead of asking a model for an answer, this benchmark asks it to
+          <em>construct an object</em>, like a matrix with a given property or a
+          counterexample to a plausible-sounding claim. Constructions are much
+          harder to fake, and much harder to grade.</p>
 
         <ul>
           <li>314 tasks spanning linear algebra, abstract algebra, and real analysis.</li>
@@ -98,8 +97,8 @@
             pipeline, so the reward signal is deterministic and inspectable.</li>
           <li>Red-teamed the verifiers against reward hacking, surfacing and closing
             735 cases where a wrong object was being accepted.</li>
-          <li>MiniMax-M2, a frontier model, scores 79% on the hardest tier &mdash;
-            leaving real headroom for the benchmark to be useful.</li>
+          <li>MiniMax-M2, a frontier model, scores 79% on the hardest tier, so
+            there&rsquo;s still room for models to improve.</li>
         </ul>
 
         <!-- EDIT: replace with the actual repository URL -->

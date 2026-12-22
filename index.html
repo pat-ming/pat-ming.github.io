@@ -6,7 +6,7 @@
 
   <title>Patrick Ming&rsquo;s Website</title>
 
-  <meta name="description" content="Patrick Ming — undergraduate in Computer Science and Mathematics at Washington University in St. Louis. Reinforcement learning, post-training, and applied machine learning.">
+  <meta name="description" content="Patrick Ming, an undergraduate in Computer Science and Mathematics at Washington University in St. Louis working on reinforcement learning, post-training, and applied machine learning.">
 
   <!-- the tab icon. washu_emblem.png must sit next to this file in the repo -->
   <link rel="icon" href="washu_emblem.png">
@@ -47,7 +47,7 @@
         <p class="eyebrow rise">Computer Science + Mathematics &middot; WashU</p>
         <h1 class="rise rise-2">Patrick <em>Ming</em></h1>
         <!-- EDIT: one sentence on what you work on -->
-        <p class="tagline rise rise-2">Post-training and reinforcement learning &mdash; building AI systems that are strong and reliable.</p>
+        <p class="tagline rise rise-2">I work on post-training and reinforcement learning, aiming for AI systems that are strong and reliable.</p>
         <p class="meta rise rise-3">Researcher at HINT Lab &middot; previously RL research at Qognitive</p>
         <div class="buttons rise rise-3">
           <a class="btn btn-primary" href="projects.html">See projects &rarr;</a>
@@ -107,16 +107,16 @@
         <h2>Research Interests</h2>
         <div class="card">
           <ul>
-            <li><strong>Post-training and deep reinforcement learning</strong> &mdash;
-              reward design, verifier robustness, and algorithms that stay stable
-              where SAC and PPO do not.</li>
-            <li><strong>Evaluation that resists gaming</strong> &mdash; building
-              benchmarks scored by hand-written verifiers rather than LLM judges,
-              then red-teaming those verifiers until they hold.</li>
-            <li><strong>Retrieval-augmented generation</strong> &mdash; multi-vector
-              retrieval over structured domain corpora.</li>
-            <li><strong>Applied machine learning</strong> &mdash; computer vision,
-              and computational methods in finance.</li>
+            <li>Post-training and deep reinforcement learning, especially reward
+              design, verifier robustness, and algorithms that stay stable where
+              SAC and PPO don&rsquo;t.</li>
+            <li>Evaluation that&rsquo;s hard to game: benchmarks scored by
+              hand-written verifiers instead of LLM judges, red-teamed until the
+              verifiers hold.</li>
+            <li>Retrieval-augmented generation, mainly multi-vector retrieval over
+              structured domain corpora.</li>
+            <li>Applied machine learning, including computer vision and
+              computational methods in finance.</li>
           </ul>
         </div>
       </section>
@@ -146,13 +146,13 @@
             <h3>Agentic Workflow Claude Plugin</h3>
             <span class="when">2026 &ndash; present</span>
           </div>
-          <p class="role">A Claude Code plugin that autonomously builds entire projects end-to-end from a single prompt,
-            encoding my personal development workflow. A hand-written orchestrator decomposes the request into
-            a dependency-ordered plan, freezes a machine-checkable verifier for each phase, then delegates
-            implementation to fresh headless agent sessions that coordinate entirely through git and the
-            filesystem. Custom hooks enforce the verifiers as a tamper-proof contract &mdash; so the build
-            agents can&rsquo;t grade their own work &mdash; while bespoke subagents handle verifier authoring,
-            cleanup, and finalization. Runs unattended for hours and pings my phone when it finishes or stalls.
+          <p class="role">A Claude Code plugin that builds a whole project from a single prompt,
+            following my own development workflow. An orchestrator I wrote by hand splits the request into
+            a dependency-ordered plan and freezes a machine-checkable verifier for each phase. Each phase
+            then goes to a fresh headless agent session, and the sessions share nothing except git and the
+            filesystem. Hooks lock the verifiers so the build agents can&rsquo;t grade their own work, and
+            separate subagents write the verifiers, clean up, and finalize. It runs unattended for hours and
+            pings my phone when it finishes or stalls.
           </p>
           <p class="links"><a href="https://github.com/pat-ming/agentic_workflow_plugin">Code on GitHub &rarr;</a></p>
         </div>
@@ -162,7 +162,7 @@
             <h3>RL Environment for Mathematical Construction Tasks</h3>
             <span class="when">2026 &ndash; present</span>
           </div>
-          <p class="role">An 314-task reinforcement learning environment and
+          <p class="role">A 314-task reinforcement learning environment and
             benchmark spanning linear algebra, algebra, and analysis, scored by
             314 hand-designed verifiers with no LLM in the loop. MiniMax-M2 reaches 79% on the hardest tier.</p>
           <p class="links"><a href="https://github.com/pat-ming/constr-counter_MATH_ENV">Code on GitHub &rarr;</a></p>

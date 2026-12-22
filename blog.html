@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Blog &middot; Patrick Ming</title>
-  <meta name="description" content="Patrick Ming's research diary — notes on papers I'm reading, roughly one a week.">
+  <meta name="description" content="Patrick Ming's research diary: notes on papers I'm reading, roughly one a week.">
   <link rel="icon" href="washu_emblem.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,9 +34,9 @@
     <div class="wrap">
       <p class="eyebrow rise">Reading diary</p>
       <h1 class="rise rise-2">Research <em>Blog</em></h1>
-      <p class="rise rise-3">A running diary of papers I&rsquo;m reading &mdash; roughly one a week,
+      <p class="rise rise-3">A running diary of the papers I&rsquo;m reading, roughly one a week,
         kept as part of my work at Huang&rsquo;s INTelligence (HINT) Lab. Newest
-        at the top. Notes are for me first, so expect them to be opinionated and
+        at the top. The notes are for me first, so expect them to be opinionated and
         occasionally wrong.</p>
     </div>
   </header>
@@ -204,28 +204,28 @@ of OPSD&rdquo;</blockquote>
         </div>
         <p class="role">Reading across Tsoukalas et al. (arXiv:2605.22763), Feng, Trinh, Bingham et al. (arXiv:2601.22401), Novikov et al. (arXiv:2506.13131), and Tzachristas, Tzachristas &amp; Sui (ACL 2026) &middot; a talk I put together for HINT Lab</p>
 
-        <p>This week I stepped back from training tricks and tried to answer a simpler question: when an AI
-          &ldquo;solves&rdquo; an open problem, who actually decides it counts? The honest answer is that it&rsquo;s
-          always a verifier, and the kind of verifier you pick determines both what you can reach and how it fails.
-          The formal-proof-search paper is the clean case: the verifier is the Lean type-checker, so correctness is
-          exact, and they resolve 9 of 353 open Erd&odblac;s problems (4 genuinely novel) plus 44 of 492 OEIS
-          conjectures. What struck me is that the dumbest loop &mdash; a basic agent alternating generation with Lean
-          &mdash; replicates the Erd&odblac;s wins; the fancy evolutionary search only pays off in cost on the two
-          hardest instances. The verifier is doing the real work, not the search. The failure mode is the
-          formalization gap: a mis-stated theorem still compiles, and they had to amend &ldquo;density&rdquo; to
-          &ldquo;lower density&rdquo; in their own inputs after the agent found proofs.</p>
+        <p>This week I took a break from training tricks to look at a simpler question: when an AI
+          &ldquo;solves&rdquo; an open problem, who decides it counts? In every case it&rsquo;s some kind of
+          verifier, and which kind you pick decides both what you can reach and how it fails. The formal-proof-search
+          paper is the clean case. The verifier is the Lean type-checker, so correctness is exact, and they resolve
+          9 of 353 open Erd&odblac;s problems (4 genuinely novel) plus 44 of 492 OEIS conjectures. What surprised me
+          is that the dumbest loop, a basic agent alternating between generation and Lean, replicates the
+          Erd&odblac;s results. The fancy evolutionary search only pays off, in cost, on the two hardest instances,
+          so most of the credit belongs to the verifier and not the search. The weak spot is the formalization gap:
+          a mis-stated theorem still compiles, and they had to change &ldquo;density&rdquo; to &ldquo;lower
+          density&rdquo; in their own inputs after the agent found proofs.</p>
 
-        <p>When the verifier is a person instead (the Gemini Deep Think study on 700 &ldquo;open&rdquo; Erd&odblac;s
+        <p>When the verifier is a person (the Gemini Deep Think study on 700 &ldquo;open&rdquo; Erd&odblac;s
           problems), the funnel is brutal: 700 attempted &rarr; 212 flagged plausible &rarr; 27 after non-expert
-          filtering &rarr; 13 meaningfully correct &rarr; 4 novel, and even that count was &ldquo;once as high as 9&rdquo;
-          before literature search knocked it down. The expensive step turns out not to be proving anything &mdash; it&rsquo;s
-          checking whether the result already exists. Half the &ldquo;solutions&rdquo; were rediscoveries, including one
-          sitting in an offhand 1981 remark for 44 years. And when the verifier is just a score (AlphaEvolve), it&rsquo;s
-          the cheapest of the three and gives you the 4&times;4 complex matrix multiplication in 48 scalar products, the
-          first beat on Strassen in 56 years &mdash; but it only reaches problems whose answer is a constructible object
-          you can benchmark, and benchmarks get gamed under search pressure. The thread I kept pulling on: in all three,
-          the model will sometimes quietly answer a slightly different question than the one asked, and whether that gets
-          caught is entirely a property of the verifier, not the model.</p>
+          filtering &rarr; 13 meaningfully correct &rarr; 4 novel, and that last count was &ldquo;once as high as 9&rdquo;
+          before a literature search knocked it down. The expensive step turned out to be the literature check. Half
+          the &ldquo;solutions&rdquo; were rediscoveries, including one that had been sitting in an offhand 1981 remark
+          for 44 years. When the verifier is just a score (AlphaEvolve), it&rsquo;s the cheapest of the three, and it
+          found a way to multiply 4&times;4 complex matrices with 48 scalar products, the first improvement on Strassen
+          in 56 years. The catch is that it only reaches problems whose answer is a constructible object you can
+          benchmark, and benchmarks get gamed under search pressure. The thing I kept coming back to: in all three,
+          the model sometimes answers a slightly different question than the one asked, and whether anyone catches
+          it depends entirely on the verifier.</p>
 
         <blockquote>&ldquo;The strongest results are those where verification is cheap relative to generation.&rdquo;</blockquote>
       </article>
