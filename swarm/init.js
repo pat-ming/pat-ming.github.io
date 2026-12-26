@@ -1,7 +1,7 @@
 // Starts the swarm build on this page: fake cursors type the text, draw the cards and drag
 // pieces into place as you scroll. The engine is swarm/engine.js. swarm/boot.js decides
 // whether it plays at all (once per page per browser session; add ?swarm=1 to replay).
-import { swarmBuild } from "./engine.js?v=2";
+import { swarmBuild } from "./engine.js?v=3";
 
 // EDIT: the cursors that carry a name tag. `text` is the colour of the name on the tag.
 const NAMED = [

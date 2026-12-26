@@ -53,15 +53,10 @@ const CSS = `
 .sw-box b span{color:#05060a}
 .sw-guide{position:absolute;background:#ff4d9d}
 .sw-guide.v{top:0;bottom:0;width:1px}.sw-guide.h{left:0;right:0;height:1px}
-.sw-hud{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483001;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 14px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(8,10,16,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#d6d6d6;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;transition:opacity .4s}
-.sw-dots{display:flex;gap:3px}.sw-dots span{width:7px;height:7px;border-radius:50%}
-.sw-bar{width:90px;height:3px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.13)}
-.sw-bar i{display:block;height:100%;width:0;background:#9db8ff;transition:width .2s}
-.sw-hud button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.09);color:#fff;font:inherit}
-.sw-hud button:hover{background:rgba(255,255,255,.18)}
-.sw-hud button:focus-visible{outline:2px solid #9db8ff}
-@media (max-width:600px){.sw-bar,.sw-dots{display:none}}
-@media print{.sw-stage,.sw-hud{display:none}}
+.sw-skip{position:fixed;right:20px;bottom:20px;z-index:2147483001;padding:8px 16px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(8,10,16,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#d6d6d6;font:500 13px/1.4 Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .4s,color .15s,border-color .15s}
+.sw-skip:hover{color:#fff;border-color:rgba(157,184,255,.5)}
+.sw-skip:focus-visible{outline:2px solid #9db8ff;outline-offset:2px}
+@media print{.sw-stage,.sw-skip{display:none}}
 `;
 
 /** Is anything painted behind this element's content: a fill, a full border or a shadow? */
@@ -182,7 +177,6 @@ export function swarmBuild(root, options) {
 
   let done = false; // finish() was called: every tween jumps to its end
   let ended = false;
-  let built = 0;
   let resolveFinished;
   const finished = new Promise((r) => (resolveFinished = r));
 
@@ -206,29 +200,16 @@ export function swarmBuild(root, options) {
     for (const span of wrappers) span.replaceWith(...span.childNodes);
   };
 
-  // ---- the layer the cursors, wireframes and status bar live in ----
+  // ---- the layer the cursors and wireframes live in, and the Skip button ----
   const style = make("style", "", document.head);
   style.textContent = CSS;
   const stage = make("div", "sw-stage", document.body);
   stage.setAttribute("aria-hidden", "true");
   stage.setAttribute("data-swarm-ignore", "");
-  const hud = make("div", "sw-hud", document.body);
-  hud.setAttribute("data-swarm-ignore", "");
-  const dots = make("span", "sw-dots", hud);
-  agents.slice(0, 8).forEach((a) => (make("span", "", dots).style.background = a.color));
-  const status = make("span", "", hud);
-  const barFill = make("i", "", make("span", "sw-bar", hud));
-  const skip = make("button", "", hud);
+  const skip = make("button", "sw-skip", document.body);
+  skip.setAttribute("data-swarm-ignore", "");
   skip.type = "button";
   skip.textContent = "Skip";
-  let waiting = 0; // cursors with nothing in view to build
-  const updateHud = () => {
-    const stalled = waiting >= cursors.length && built < tasks.length;
-    status.textContent = stalled
-      ? `${built}/${tasks.length} layers · scroll to build more ↓`
-      : `${agents.length} agents · ${built}/${tasks.length} layers`;
-    barFill.style.width = `${(built / tasks.length) * 100}%`;
-  };
 
   // ---- one loop drives every tween, cursor and wireframe ----
   const active = new Set();
@@ -534,8 +515,6 @@ export function swarmBuild(root, options) {
     s.transition = t.saved.transition;
     if (o) dismiss(o);
     t.built = true;
-    built++;
-    updateHud();
     wake();
   }
 
@@ -562,11 +541,8 @@ export function swarmBuild(root, options) {
         return best;
       }
       if (tasks.every((t) => t.taken)) return null;
-      waiting++;
       c.node.classList.add("idle");
-      updateHud();
       await new Promise((r) => wakers.add(r));
-      waiting--;
       c.node.classList.remove("idle");
     }
   };
@@ -585,7 +561,6 @@ export function swarmBuild(root, options) {
       if (r.bottom < 0) {
         show(t);
         t.seen = t.taken = t.built = true;
-        built++;
         changed = true;
       } else if (!t.seen && r.top < innerHeight * (atEnd ? 1 : 0.9)) {
         t.seen = true;
@@ -593,7 +568,6 @@ export function swarmBuild(root, options) {
       }
     }
     if (changed) {
-      updateHud();
       wake();
     }
   };
@@ -619,7 +593,7 @@ export function swarmBuild(root, options) {
     resized.disconnect();
     restoreAll();
     stage.remove();
-    hud.remove();
+    skip.remove();
     style.remove();
     options.onDone?.();
     resolveFinished();
@@ -639,7 +613,6 @@ export function swarmBuild(root, options) {
 
   async function run() {
     look();
-    updateHud();
     frame = requestAnimationFrame(tick);
     await Promise.all(
       cursors.map(async (c, a) => {
@@ -647,7 +620,7 @@ export function swarmBuild(root, options) {
         for (let t = await next(c); t; t = await next(c)) await build(c, t);
       }),
     );
-    hud.style.opacity = "0";
+    skip.style.opacity = "0";
     await Promise.all(cursors.map((c, a) => tween(a * 0.04).then(() => travel(c, c.offstage, 0.7))));
   }
   run().then(end, (error) => {
