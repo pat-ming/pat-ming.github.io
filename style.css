@@ -525,21 +525,5 @@ html.swarm-pending body { visibility: hidden; animation: swarm-build-fallback 0s
 @keyframes swarm-build-fallback { to { visibility: visible; } }
 /* the cursors replace the fade-up */
 html.swarm .rise { animation: none; }
-
-.swarm-skip {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 2147483001;
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(5, 6, 10, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--ink);
-  font: 500 13px/1.4 var(--sans);
-  cursor: pointer;
-}
-.swarm-skip:hover { color: var(--ink-bright); border-color: rgba(var(--accent-rgb), 0.5); }
-@media print { .swarm-skip { display: none; } }
+/* sideways drags during the build must not add a scrollbar */
+html.swarm body { overflow-x: clip; }

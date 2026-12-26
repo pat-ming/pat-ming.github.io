@@ -1,35 +1,28 @@
-// Starts the swarm build: fake cursors drag out each block of the page, then it fills in.
-// Blocks below the fold wait until you scroll to them. The engine is swarm-build.js
-// (MIT, github.com/habom2310/swarm-build), with one small patch marked PATCHED in that file.
-import { swarmBuildPage } from "./swarm-build.js?v=3";
+// Starts the swarm build on this page: fake cursors type the text, draw the cards and drag
+// pieces into place as you scroll. The engine is swarm/engine.js. swarm/boot.js decides
+// whether it plays at all (once per page per browser session; add ?swarm=1 to replay).
+import { swarmBuild } from "./engine.js?v=2";
 
-// EDIT: which pieces of a page the cursors build, top to bottom. A block inside another
-// block (a paragraph inside a card) waits for the outer one to be drawn first.
-const BLOCKS = [
-  ".topbar .brand",
-  ".topbar .mainnav",
-  ".hero-inner > div:not(.portrait) > *",
-  ".portrait",
-  ".page-hero .wrap > *",
-  ".marquee",
-  "main h2",
-  "main .card",
-  "main .card > *",
-  "main .entry",
-  "main .entry > *",
-  "main section > .btn",
-  "footer p",
-].join(", ");
-
-// EDIT: the cursors. `text` is the colour of the name on its tag.
-const AGENTS = [
+// EDIT: the cursors that carry a name tag. `text` is the colour of the name on the tag.
+const NAMED = [
   { name: "Planner", color: "#9db8ff", text: "#05060a" },
   { name: "Builder", color: "#ff8fa3", text: "#05060a" },
   { name: "Verifier", color: "#7ee0b5", text: "#05060a" },
   { name: "Critic", color: "#ffd27a", text: "#05060a" },
   { name: "Retriever", color: "#c9a2ff", text: "#05060a" },
   { name: "Scout", color: "#6fd6e8", text: "#05060a" },
+  { name: "Typesetter", color: "#ffab73", text: "#05060a" },
+  { name: "Layout", color: "#b6f27a", text: "#05060a" },
 ];
+
+// EDIT: how many cursors in total. Those past the named ones are bare cursors with no tag.
+const CURSORS = 18; // on a computer
+const CURSORS_PHONE = 8;
+
+const AGENTS = Array.from({ length: CURSORS }, (_, i) => NAMED[i] ?? { color: NAMED[i % NAMED.length].color });
+
+// EDIT: 1 is the normal pace, 2 is twice as fast.
+const SPEED = 1;
 
 const root = document.documentElement;
 const reveal = () => root.classList.remove("swarm-pending");
@@ -39,7 +32,7 @@ const fallbackShown = () =>
   document.body.getAnimations().some((a) => a.animationName === "swarm-build-fallback" && a.playState === "finished");
 
 // On the blog, MathJax rewrites the equations after load. Wait for it, so the build
-// doesn't type into a paragraph MathJax is about to change.
+// works on the finished equations and not the raw TeX.
 async function mathReady() {
   if (!document.querySelector('script[src*="mathjax"]')) return;
   if (document.readyState !== "complete") await new Promise((r) => addEventListener("load", r, { once: true }));
@@ -61,22 +54,15 @@ async function start() {
     /* storage blocked: it replays next time */
   }
 
-  const skip = document.createElement("button");
-  skip.type = "button";
-  skip.className = "swarm-skip";
-  skip.textContent = "Skip build";
   const onKey = (e) => e.key === "Escape" && swarm.finish();
-  const cleanup = () => {
-    skip.remove();
-    removeEventListener("keydown", onKey);
-  };
-
-  const swarm = swarmBuildPage(BLOCKS, { agents: AGENTS, speed: 1.6, typeSpeed: 1.5, onDone: cleanup });
-  reveal(); // every block is hidden by the swarm now, so the page itself can show
-  skip.addEventListener("click", () => swarm.finish());
+  const swarm = swarmBuild(document.body, {
+    agents: AGENTS,
+    phoneAgents: CURSORS_PHONE,
+    speed: SPEED,
+    onDone: () => removeEventListener("keydown", onKey),
+  });
+  reveal(); // every piece is hidden by the swarm now, so the page itself can show
   addEventListener("keydown", onKey);
-  document.body.appendChild(skip);
-  swarm.finished.then(cleanup);
 }
 
 start().catch((error) => {
